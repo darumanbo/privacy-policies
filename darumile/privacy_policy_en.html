@@ -63,7 +63,7 @@
   </head>
   <body>
     <h1>Privacy Policy</h1>
-    <p class="update-date">Last Updated: January 2025</p>
+    <p class="update-date">Last Updated: December 29, 2026</p>
 
     <h2>1. Introduction</h2>
     <p>Darumile Team (hereinafter "we," "us," or "our") respects the privacy of users of our iOS application "Darumile" (hereinafter "the App") and is committed to protecting your personal information.</p>
@@ -85,13 +85,14 @@
       <tr>
         <td>Step Count</td>
         <td>Reading from Apple HealthKit</td>
-        <td>Calculating Daruma/miniature building progress</td>
-        <td>None</td>
+        <td>Building progress, widget display, and optional image sharing</td>
+        <td>Only when you choose to share an image</td>
       </tr>
     </table>
     <ul>
       <li>We <strong>only read</strong> step data and do not write to HealthKit</li>
-      <li>Step data is processed only on the device and is <strong>not sent to external servers</strong></li>
+      <li>Darumile processes steps on your device to build your daruma and update the widget. It does not send raw or boosted step counts to analytics, advertising services, or cloud backups.</li>
+      <li>Progress and completion images include step counts. If you share an image, the recipient or service you select receives it.</li>
       <li>Step data is not used for advertising or marketing purposes</li>
     </ul>
 
@@ -103,18 +104,19 @@
         <th>Purpose</th>
       </tr>
       <tr>
-        <td>Anonymous User ID</td>
+        <td>User ID</td>
         <td>Keychain (device) + Firestore (cloud)</td>
         <td>User identification, data sync</td>
       </tr>
       <tr>
-        <td>Recovery Code</td>
+        <td>legacy recovery code</td>
         <td>Keychain (device) + Firestore (cloud)</td>
-        <td>Data recovery</td>
+        <td>Stored by earlier versions. No longer used for recovery and removed during account deletion.</td>
       </tr>
     </table>
     <ul>
-      <li>Login is not required. An anonymous user ID is automatically generated when the App is first launched</li>
+      <li>No sign-in is required. After initial setup, an anonymous user ID is assigned when online authentication succeeds.</li>
+      <li>Optionally, you can use Sign in with Apple. Firebase Authentication links your Apple-issued identifier to your account for recovery. We do not request your name or email address.</li>
       <li>We do not collect personally identifiable information such as names, email addresses, or phone numbers</li>
     </ul>
 
@@ -208,7 +210,8 @@
         <td>Faster display</td>
       </tr>
     </table>
-    <p>This data is stored only on the device and is used for widget functionality integration.</p>
+    <h3>2.7 Cloud Backups</h3>
+    <p>For recovery, Cloud Firestore stores daruma details, your collection, the current build’s start time, completion status, and Premium status under your user ID. Backups exclude fractional progress. After recovery, progress depends on the steps available on the destination device. Unused ad boosts do not transfer to another device.</p>
 
     <hr />
 
@@ -219,7 +222,7 @@
       <li><strong>Premium Feature Management</strong>: Verifying subscription status and providing benefits</li>
       <li><strong>App Improvement</strong>: Analyzing usage, identifying and fixing bugs</li>
       <li><strong>Ad Display</strong>: Delivering ads to non-Premium users (personalized ads with consent)</li>
-      <li><strong>Data Recovery</strong>: Restoring user data using Recovery Codes</li>
+      <li><strong>Data Recovery</strong>: Restoring user data using a previously linked Apple Account</li>
       <li><strong>Customer Support</strong>: Responding to inquiries</li>
     </ul>
 
@@ -237,7 +240,7 @@
       <tr>
         <td>Firebase Authentication</td>
         <td>Google LLC</td>
-        <td>Anonymous authentication</td>
+        <td>Anonymous authentication and optional Sign in with Apple</td>
         <td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td>
       </tr>
       <tr>
@@ -291,7 +294,7 @@
         <th>Security</th>
       </tr>
       <tr>
-        <td>User ID, Recovery Code</td>
+        <td>User ID, legacy recovery code</td>
         <td>iOS Keychain</td>
         <td>Protected by Apple encryption</td>
       </tr>
@@ -312,7 +315,7 @@
 
     <h3>5.3 Data Retention Period</h3>
     <ul>
-      <li><strong>Local data</strong>: Stored on the device until the App is deleted</li>
+      <li><strong>Local data</strong>: Stored on the device until you delete the account and data</li>
       <li><strong>Cloud data</strong>: Stored in Firestore until the account is deleted</li>
       <li><strong>Cache</strong>: Automatically deleted after 7 days</li>
       <li><strong>Analytics data</strong>: Subject to Google's data retention policy</li>
@@ -323,12 +326,13 @@
     <h2>6. User Rights</h2>
 
     <h3>6.1 Access to Data</h3>
-    <p>You can view your stored data (progress, Recovery Code, etc.) from the settings screen.</p>
+    <p>You can view your progress on the Home screen, your darumas in Collection, and your Apple Account link and backup status in Settings.</p>
 
     <h3>6.2 Data Deletion</h3>
     <ul>
-      <li><strong>Local data deletion</strong>: Deleting the App from your device will delete all locally stored data</li>
-      <li><strong>Cloud data deletion</strong>: If you wish to delete data stored in the cloud, please contact us at the address below</li>
+      <li>In Darumile, open Settings, select Delete account and data, then confirm Delete permanently. This deletes your current account, its cloud progress and any legacy recovery codes, and the collection, settings and widget data on this device.</li>
+      <li>If interrupted, resume deletion in the app. Uninstalling alone does not delete cloud data. For help with an account on a previous device or a deletion issue, contact us below.</li>
+      <li>Steps in Apple Health, previously shared images and App Store purchase records remain. Cancel any subscription separately in the App Store.</li>
     </ul>
 
     <h3>6.3 Withdrawal of Consent</h3>
@@ -377,7 +381,7 @@
 
     <hr />
     <p style="text-align: center; color: #888; font-size: 0.9rem">
-      &copy; 2025 Darumile
+      &copy; 2026 Darumile
     </p>
   </body>
 </html>
